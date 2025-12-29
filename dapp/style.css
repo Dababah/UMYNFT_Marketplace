@@ -1,0 +1,98 @@
+/* Variables & Base */
+:root {
+  --primary: #3b82f6;
+  --primary-glow: rgba(59, 130, 246, 0.4);
+  --bg-overlay: rgba(2, 6, 23, 0.85); /* Overlay gelap agar teks terbaca */
+  --glass-bg: rgba(255, 255, 255, 0.05);
+  --glass-border: rgba(255, 255, 255, 0.12);
+  --text-main: #ffffff;
+  --text-dim: #cbd5e1;
+  --transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  color: var(--text-main);
+  min-height: 100vh;
+  margin: 0;
+
+  /* BACKGROUND DENGAN ASSET ANDA */
+  background: linear-gradient(var(--bg-overlay), var(--bg-overlay)),
+    url("/assets/pp.png"); /* Pastikan path file benar */
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  background-repeat: no-repeat;
+}
+
+/* Memperbaiki Placeholder agar Terbaca */
+::placeholder {
+  color: #64748b !important;
+  opacity: 1;
+}
+
+/* Custom Input (Gelap & Kontras Tinggi) */
+.custom-input {
+  background: rgba(0, 0, 0, 0.4) !important;
+  border: 1px solid var(--glass-border) !important;
+  color: #ffffff !important;
+  padding: 12px 16px;
+  border-radius: 12px;
+}
+
+.custom-input:focus {
+  background: rgba(0, 0, 0, 0.6) !important;
+  border-color: var(--primary) !important;
+  box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.2) !important;
+  outline: none;
+}
+
+/* Card Design (Gelap & Profesional) */
+.card {
+  background: rgba(15, 23, 42, 0.8) !important; /* Biru gelap pekat */
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid var(--glass-border) !important;
+  border-radius: 20px;
+  overflow: hidden;
+  transition: var(--transition);
+  color: #ffffff !important;
+}
+
+.card:hover {
+  transform: translateY(-10px);
+  border-color: var(--primary) !important;
+  background: rgba(15, 23, 42, 0.95) !important;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+}
+
+.card-body {
+  padding: 1.5rem;
+}
+
+/* Memperbaiki teks muted agar lebih terang sedikit (terbaca) */
+.text-muted {
+  color: #94a3b8 !important;
+}
+
+/* Navbar Tuning */
+.navbar {
+  background: rgba(2, 6, 23, 0.9) !important;
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--glass-border);
+}
+
+/* Utility classes */
+.gradient-text {
+  background: linear-gradient(135deg, #60a5fa 0%, #2563eb 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 800;
+}
+
+.glass-panel {
+  background: rgba(30, 41, 59, 0.7);
+  backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+}

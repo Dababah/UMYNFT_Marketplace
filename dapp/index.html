@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>UMYNFT | Premium NFT Marketplace</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap"
+      rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <nav class="navbar navbar-expand-lg navbar-dark sticky-top">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="#" onclick="showPage('home')">
+          <span class="gradient-text">UMYElite</span> EXCHANGE
+        </a>
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-bs-toggle="collapse"
+          data-bs-target="#navbarNav">
+          <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navbarNav">
+          <ul class="navbar-nav ms-auto gap-3 align-items-center">
+            <li class="nav-item">
+              <a class="nav-link" href="#" onclick="showPage('home')"
+                >Explore</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#" onclick="showPage('inventory')"
+                >Inventory</a
+              >
+            </li>
+            <li class="nav-item">
+              <a class="nav-link" href="#" onclick="showPage('marketplace')"
+                >Marketplace</a
+              >
+            </li>
+
+            <li class="nav-item d-flex gap-2 ms-lg-3">
+              <input
+                type="text"
+                id="manualAddress"
+                class="form-control form-control-sm bg-dark text-white border-secondary"
+                placeholder="0x... (Sepolia Address)"
+                style="width: 200px; font-size: 0.75rem" />
+              <button
+                id="connectBtn"
+                class="btn btn-primary btn-sm px-3"
+                onclick="init()">
+                Login
+              </button>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <div class="container mt-4">
+      <div id="statusContainer" class="d-none mb-4">
+        <div
+          class="status-glass d-flex align-items-center p-3 rounded-3 shadow-sm border border-secondary">
+          <div class="spinner-border spinner-border-sm me-3 text-primary"></div>
+          <div class="flex-grow-1">
+            <strong id="statusText" class="d-block small text-white"
+              >Transaction Processing...</strong
+            >
+            <div id="txHash" class="x-small"></div>
+          </div>
+          <button
+            type="button"
+            class="btn-close btn-close-white ms-2"
+            onclick="hideStatus()"></button>
+        </div>
+      </div>
+
+      <section id="page-home" class="page-content">
+        <div class="hero-section text-center py-5">
+          <h1 class="display-3 fw-800 mb-3 text-white">
+            Collect & Trade <br /><span class="gradient-text"
+              >Digital Masterpieces</span
+            >
+          </h1>
+          <p class="lead text-muted mb-5 mx-auto" style="max-width: 600px">
+            Platform terdesentralisasi eksklusif untuk minting dan jual-beli NFT
+            pada jaringan Sepolia Testnet.
+          </p>
+
+          <div
+            id="walletInfo"
+            class="d-none glass-panel text-start p-4 mx-auto"
+            style="max-width: 600px">
+            <div class="d-flex justify-content-between align-items-center mb-3">
+              <h6
+                class="text-primary fw-bold mb-0 text-uppercase tracking-wider">
+                Account Connection
+              </h6>
+              <span class="badge bg-success" style="font-size: 0.6rem"
+                >Sepolia Active</span
+              >
+            </div>
+            <div
+              class="wallet-details p-3 rounded-3 bg-black mb-3 border border-secondary">
+              <label class="x-small text-muted d-block mb-1"
+                >WALLET ADDRESS</label
+              >
+              <span
+                id="account"
+                class="font-monospace text-truncate d-block text-white"
+                style="font-size: 0.85rem"
+                >0x00...</span
+              >
+            </div>
+            <div class="row g-2">
+              <div class="col-12">
+                <code class="x-small d-block text-muted"
+                  >NFT: <span id="nftAddr"></span
+                ></code>
+                <code class="x-small d-block text-muted"
+                  >Market: <span id="marketAddr"></span
+                ></code>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="page-inventory" class="page-content d-none">
+        <div class="glass-panel p-4 mb-5 border border-secondary">
+          <h4 class="fw-bold mb-4 text-white">🎨 Mint New NFT</h4>
+          <div class="row g-3">
+            <div class="col-md-9">
+              <label class="x-small text-muted mb-2 ps-1 text-uppercase"
+                >Metadata IPFS URL</label
+              >
+              <input
+                type="text"
+                id="mintTokenURI"
+                class="form-control bg-dark text-white border-secondary"
+                placeholder="ipfs://bafy.../metadata.json" />
+            </div>
+            <div class="col-md-3 d-flex align-items-end">
+              <button
+                class="btn btn-primary w-100 py-2 fw-bold"
+                onclick="handleMint()">
+                Mint Now
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h3 class="fw-bold text-white">My Inventory</h3>
+          <button
+            class="btn btn-outline-secondary btn-sm"
+            onclick="loadInventory()">
+            Refresh
+          </button>
+        </div>
+        <div
+          id="myNftList"
+          class="row row-cols-1 row-cols-md-3 row-cols-lg-4 g-4"></div>
+      </section>
+
+      <section id="page-marketplace" class="page-content d-none">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+          <h3 class="fw-bold text-white">Marketplace Listings</h3>
+          <button
+            class="btn btn-outline-secondary btn-sm"
+            onclick="loadMarketplace()">
+            Refresh
+          </button>
+        </div>
+        <div
+          id="activeListings"
+          class="row row-cols-1 row-cols-md-3 row-cols-lg-4 g-4"></div>
+      </section>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/web3@1.10.0/dist/web3.min.js"></script>
+    <script src="abi.js"></script>
+    <script src="app.js"></script>
+    <script>
+      function showPage(pageId) {
+        // Sembunyikan semua halaman
+        document
+          .querySelectorAll(".page-content")
+          .forEach((p) => p.classList.add("d-none"));
+        // Tampilkan halaman terpilih
+        const targetPage = document.getElementById("page-" + pageId);
+        if (targetPage) targetPage.classList.remove("d-none");
+
+        // Load data secara otomatis jika sudah login
+        if (
+          typeof window.userAddress !== "undefined" &&
+          window.userAddress !== null
+        ) {
+          if (pageId === "inventory") loadInventory();
+          if (pageId === "marketplace") loadMarketplace();
+        }
+      }
+    </script>
+  </body>
+</html>
